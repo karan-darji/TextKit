@@ -12,7 +12,7 @@ Checked on 31 December 2026 against official documentation. Behaviour differs be
 |---|---|---|---|---|---|---|
 | Claude Code (plugin) | `/textkit:rephrase`; registration tested | Yes | Installation tested | Yes, by the model; not observed in this app | Included; registration tested | Yes |
 | Claude Code (standalone) | `/rephrase` and `/textkit rephrase`; untested | Yes | Untested | As above | Included; untested | Yes |
-| Claude Desktop, Cowork, claude.ai | Untested | Yes | Untested | Depends on the app; untested | Unverified | Yes |
+| Claude Desktop, Cowork, claude.ai | Chat: `/rephrase`; Cowork: `/textkit:rephrase`. Seen in the web chat menu; instructions loading there is not confirmed | Yes | Untested | Depends on the app; untested | Unverified | Yes |
 | ChatGPT skill | No; pick the skill with `@` | Yes | Untested | Documented; untested | Unverified for skills | Yes |
 | ChatGPT custom GPT or project | No | Yes | No | No; the instructions are always loaded | No | Yes |
 | Codex | No; `$textkit rephrase` | Yes | Untested | Documented; untested | Documented for skills that request it; untested | Yes |
@@ -66,15 +66,17 @@ Standalone, for commands without a prefix (`/rephrase`). This adds files to your
 unzip -n dist/textkit-claude-standalone.zip -d ~/.claude
 ```
 
-The commands use `disable-model-invocation`, which the documentation says keeps their descriptions out of the model's context. `claude plugin details` still estimated about 386 always-on tokens for the plugin, of which the skill is about 60.
+Claude sees the 20 command descriptions as well as the skill's. Each one says to use it only when the user types that command.
 
 ## Claude Desktop, Cowork and claude.ai
 
 1. Turn on code execution and file creation in **Settings > Capabilities**.
-2. Open **Plugins > Add > Upload plugin** and choose `textkit-skill.zip`. If your sidebar shows **Customize**, use **Customize > Skills > + > Create skill > Upload a skill**.
-3. Ask in plain words: "Use TextKit to translate this into Gujarati."
+2. Open [Plugins](https://claude.ai/customize/plugins), choose **Add > Add marketplace** and enter `karan-darji/TextKit`, then add TextKit. Or choose **Add > Upload plugin** and pick `textkit-claude-plugin.zip`.
+3. Type `/` in a new chat and pick a command such as `humanize`, or ask in plain words: "Use TextKit to translate this into Gujarati."
 
-Source: [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+Chat loads a plugin command as a skill, so Claude has to be able to open it. That is why the commands do not use `disable-model-invocation`: with it, a typed `/humanize` was reported in web chat as not installed.
+
+Sources: [Plugins](https://claude.com/docs/plugins/overview), [platform support](https://claude.com/docs/plugins/platform-support).
 
 ## ChatGPT
 

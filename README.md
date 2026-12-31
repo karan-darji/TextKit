@@ -70,7 +70,19 @@ Not every package has been tested in its app. [Platform compatibility](docs/plat
 | `/alternatives` | | `/polite` | |
 | `/summarize` | | | |
 
-The prefix varies by app: `/textkit:short` in the Claude Code plugin, `/textkit short`, `$textkit short` in Codex, or `textkit: short` anywhere. [docs/commands.md](docs/commands.md) has at least three examples of each.
+Every command does the same thing in every app. Each app decides what you type first:
+
+| App | Type |
+|---|---|
+| Claude Code, Cowork | `/textkit:short your text` |
+| Claude chat (web, desktop) | `/short your text` |
+| Gemini CLI | `/short your text` |
+| Codex | `$textkit short your text` |
+| ChatGPT with the skill | `@textkit short your text` |
+| ChatGPT project or custom GPT, or the universal prompt | `/short your text` |
+| Anywhere | `textkit: short your text` |
+
+[docs/commands.md](docs/commands.md) has at least three examples of each command.
 
 ### Add wishes in plain words
 

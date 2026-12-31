@@ -137,11 +137,28 @@ def test_wrappers_match_commands(dist):
         assert found == set(NAMES) | extra
 
 
-def test_claude_wrappers_point_to_real_files_and_stay_out_of_context(dist):
+def test_claude_commands_load_in_chat_when_typed(dist):
+    # Claude chat loads a command as a skill, so the model must be allowed to open it.
+    for package in ("claude-plugin", "claude-standalone"):
+        files = entries(dist / f"textkit-{package}.zip")
+        for name in NAMES:
+            meta, body = common.split_frontmatter(files[f"commands/{name}.md"])
+            assert "disable-model-invocation" not in meta
+            assert f"only when the user types /{name} or /textkit:{name}." in meta["description"]
+            assert "`textkit` skill" in body and f"`{name}` operation" in body
+
+
+def test_every_entry_point_accepts_typed_commands(dist):
+    skill = entries(dist / "textkit-skill.zip")["textkit/SKILL.md"]
+    assert all(form in skill for form in ("`/short`", "`/textkit:short`", "`$textkit short`", "`textkit: gu-en`"))
+    for name in ("universal", "chatgpt-instructions", "gemini-instructions"):
+        assert "`/textkit:" in (dist / f"textkit-{name}.md").read_text(encoding="utf-8")
+
+
+def test_claude_wrappers_point_to_real_files(dist):
     files = entries(dist / "textkit-claude-plugin.zip")
     for c in CFG["commands"]:
         meta, body = common.split_frontmatter(files[f"commands/{c['name']}.md"])
-        assert meta["disable-model-invocation"] is True
         paths = re.findall(r"\$\{CLAUDE_PLUGIN_ROOT\}/([^`]+)", body)
         assert paths and all(p in files for p in paths)
 
