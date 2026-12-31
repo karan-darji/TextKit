@@ -17,13 +17,13 @@ I have checked this issue and seems like this is happening because of database c
 
 ### From the repository
 
-The repository is itself a plugin, so these apps need no build step. Replace `OWNER/REPO` with its GitHub address, or use the path of a local copy.
+The repository is itself a plugin, so these apps need no build step. To install from a local copy, use its path instead of the GitHub address.
 
 | App | Commands |
 |---|---|
-| Claude Code | `claude plugin marketplace add OWNER/REPO`, then `claude plugin install textkit@textkit` |
-| Codex | `codex plugin marketplace add OWNER/REPO`, then install TextKit from the plugin list |
-| Gemini CLI | `gemini extensions install https://github.com/OWNER/REPO` |
+| Claude Code | `claude plugin marketplace add karan-darji/TextKit`, then `claude plugin install textkit@textkit` |
+| Codex | `codex plugin marketplace add karan-darji/TextKit`, then install TextKit from the plugin list |
+| Gemini CLI | `gemini extensions install https://github.com/karan-darji/TextKit` |
 
 ### From a package
 
