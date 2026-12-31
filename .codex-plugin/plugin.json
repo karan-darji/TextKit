@@ -1,0 +1,19 @@
+{
+  "name": "textkit",
+  "version": "1.0.0",
+  "description": "Edit, translate and explain text in English, Gujarati and Hindi.",
+  "author": {
+    "name": "Karan Darji"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "TextKit",
+    "shortDescription": "Edit, translate and explain text in English, Gujarati and Hindi.",
+    "developerName": "Karan Darji",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Use $textkit to rephrase this message."
+    ]
+  }
+}

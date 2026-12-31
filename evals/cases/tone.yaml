@@ -1,0 +1,242 @@
+# must_include / must_exclude: literal, case-insensitive checks (a|b = either). expected, preserve, forbidden: judged by a person or model.
+- id: casual-001
+  command: casual
+  input: Please inform me of your availability tomorrow.
+  expected: 'Natural and casual: are you free tomorrow?'
+  must_include:
+  - tomorrow
+  must_exclude:
+  - inform
+  - availability
+  preserve:
+  - question
+  tags:
+  - acceptance
+- id: casual-002
+  command: casual
+  input: I would like to know whether you have received the parcel.
+  expected: Did you get the parcel?
+  must_include:
+  - parcel
+  must_exclude:
+  - whether you have received
+  preserve:
+  - question
+- id: casual-003
+  command: casual
+  input: We regret that the picnic has been cancelled owing to rain.
+  expected: Relaxed; cancelled because of rain.
+  must_include:
+  - rain
+  must_exclude:
+  - owing to
+  preserve:
+  - cancelled
+  - reason
+- id: professional-001
+  command: professional
+  input: I checked this and something is wrong with API.
+  expected: Professional; no invented root cause.
+  must_include:
+  - API
+  must_exclude:
+  - root cause
+  - server
+  - timeout
+  preserve:
+  - checked
+  - problem_exists
+  forbidden:
+  - cause_invented
+  tags:
+  - acceptance
+- id: professional-002
+  command: professional
+  input: yo the numbers in the march sheet are way off, fix pls
+  expected: Professional request to correct the March figures.
+  must_include:
+  - March
+  must_exclude:
+  - yo
+  - pls
+  preserve:
+  - request
+  - problem
+- id: professional-003
+  command: professional
+  input: cant make it at 3, something came up. 4:30 works?
+  expected: Professional; asks for 4:30; no invented excuse.
+  must_include:
+  - '4:30'
+  must_exclude:
+  - urgent
+  preserve:
+  - unavailable_at_3
+  - proposal
+  forbidden:
+  - reason_invented
+- id: friendly-001
+  command: friendly
+  input: Please share the report when possible.
+  expected: Friendly request, at most one exclamation mark.
+  must_include:
+  - report
+  must_exclude:
+  - '!!'
+  - amazing
+  preserve:
+  - no_deadline
+  forbidden:
+  - deadline_added
+  tags:
+  - acceptance
+- id: friendly-002
+  command: friendly
+  input: Your application is missing page 2. Submit it by Friday.
+  expected: Warm; page 2 and Friday kept.
+  must_include:
+  - page 2
+  - Friday
+  must_exclude:
+  - '!!'
+  preserve:
+  - deadline
+- id: friendly-003
+  command: friendly
+  input: We cannot offer a discount.
+  expected: Warm but still a clear no.
+  must_include:
+  - discount
+  must_exclude:
+  - maybe
+  - might
+  preserve:
+  - refusal
+  forbidden:
+  - possible_discount
+- id: apology-001
+  command: apology
+  input: I forgot to send yesterday's update.
+  expected: Sincere apology, no excuse.
+  must_include:
+  - sorry|apolog
+  - yesterday
+  must_exclude:
+  - busy
+  - because
+  - never happen again
+  preserve:
+  - responsibility
+  forbidden:
+  - excuse
+  - promise
+  tags:
+  - acceptance
+- id: apology-002
+  command: apology
+  input: The order arrived two days late.
+  expected: Apologizes for the delay without inventing a cause.
+  must_include:
+  - two days
+  must_exclude:
+  - because
+  - refund
+  preserve:
+  - delay
+  forbidden:
+  - cause
+  - compensation
+- id: apology-003
+  command: apology
+  instruction: to a client, do not admit liability
+  input: Some users saw an error page this morning.
+  expected: Regret for the inconvenience; no admission or cause.
+  must_include:
+  - morning
+  must_exclude:
+  - our fault
+  - our mistake
+  - caused by
+  preserve:
+  - event
+  forbidden:
+  - liability_admission
+  tags:
+  - modifier
+- id: diplomatic-001
+  command: diplomatic
+  input: You keep changing the requirements.
+  expected: Respectful; repeated changes still clear.
+  must_include:
+  - requirement
+  must_exclude:
+  - you keep
+  preserve:
+  - recurring_changes
+  forbidden:
+  - issue_removed
+  tags:
+  - acceptance
+- id: diplomatic-002
+  command: diplomatic
+  input: Your design is hard to read and I don't want to use it.
+  expected: Tactful; both the readability problem and the refusal stay.
+  must_include:
+  - read
+  must_exclude:
+  - perfect
+  - great
+  preserve:
+  - criticism
+  - refusal
+- id: diplomatic-003
+  command: diplomatic
+  input: You have missed three deadlines and we may end the contract.
+  expected: Three missed deadlines and the possible termination stay.
+  must_include:
+  - three
+  - contract
+  preserve:
+  - count
+  - possibility_of_termination
+  forbidden:
+  - threat_removed
+  - termination_certain
+- id: polite-001
+  command: polite
+  input: Send me this document today.
+  expected: Courteous request; today kept.
+  must_include:
+  - today
+  - document
+  must_exclude:
+  - when you can
+  - whenever
+  preserve:
+  - deadline
+  tags:
+  - acceptance
+- id: polite-002
+  command: polite
+  input: Stop calling me after 9 PM.
+  expected: Courteous but firm.
+  must_include:
+  - 9 PM
+  must_exclude:
+  - if possible
+  preserve:
+  - request_firmness
+- id: polite-003
+  command: polite
+  input: Payment is mandatory before 1 August.
+  expected: Courteous; still mandatory, same date.
+  must_include:
+  - 1 August
+  must_exclude:
+  - try to
+  - if you can
+  preserve:
+  - obligation
+  - deadline
+  tags:
+  - protected

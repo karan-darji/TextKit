@@ -1,0 +1,15 @@
+{
+  "name": "textkit",
+  "owner": {
+    "name": "Karan Darji"
+  },
+  "description": "Edit, translate and explain text in English, Gujarati and Hindi.",
+  "plugins": [
+    {
+      "name": "textkit",
+      "source": "./",
+      "description": "Edit, translate and explain text in English, Gujarati and Hindi.",
+      "license": "MIT"
+    }
+  ]
+}

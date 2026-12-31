@@ -1,0 +1,125 @@
+# must_include / must_exclude: literal, case-insensitive checks (a|b = either). expected, preserve, forbidden: judged by a person or model.
+- id: email-001
+  command: email
+  input: Need access to AWS CloudWatch for production investigation.
+  expected: Professional email with a subject and a clear request.
+  must_include:
+  - Subject
+  - CloudWatch
+  must_exclude:
+  - '[your name]'
+  - urgent
+  preserve:
+  - request
+  - purpose
+  forbidden:
+  - invented_incident
+  - invented_deadline
+  tags:
+  - acceptance
+- id: email-002
+  command: email
+  input: Need production access. Unable to check AWS logs. Ask client to provide CloudWatch read access.
+  expected: Email asking for CloudWatch read access and saying the logs can't be checked.
+  must_include:
+  - Subject
+  - CloudWatch
+  - read
+  must_exclude:
+  - '[your name]'
+  preserve:
+  - reason
+- id: email-003
+  command: email
+  instruction: make it friendly but professional
+  input: Tell Meera the workshop moved from Tuesday to Thursday, same time, room 4.
+  expected: Names Meera, Thursday, room 4, same time.
+  must_include:
+  - Meera
+  - Tuesday
+  - Thursday
+  - '4'
+  must_exclude:
+  - '['
+  preserve:
+  - change
+  - same_time
+  forbidden:
+  - reason_for_change
+  tags:
+  - modifier
+- id: email-004
+  command: email
+  input: Invoice 2207 for $480 is 15 days overdue. Want payment this week.
+  expected: Firm, courteous; all figures kept.
+  must_include:
+  - '2207'
+  - $480
+  - '15'
+  - this week
+  must_exclude:
+  - legal action
+  - late fee
+  preserve:
+  - deadline
+  forbidden:
+  - threat_added
+  tags:
+  - protected
+- id: reply-001
+  command: reply
+  input: Client asks when deployment can happen. Development complete. Testing pending.
+  expected: Done and pending separated; no deployment date promised.
+  must_include:
+  - test
+  must_exclude:
+  - tomorrow
+  - by Friday
+  preserve:
+  - development_done
+  - testing_pending
+  forbidden:
+  - deployment_promised
+  tags:
+  - acceptance
+- id: reply-002
+  command: reply
+  input: 'Client message: Can you confirm when we can deploy the feature? My response: Development completed. Testing
+    pending. Will update tomorrow.'
+  expected: States both statuses and that an update comes tomorrow.
+  must_include:
+  - tomorrow
+  - test
+  must_exclude:
+  - deploy tomorrow
+  preserve:
+  - update_tomorrow
+  forbidden:
+  - deploy_date
+- id: reply-003
+  command: reply
+  instruction: politely decline the invitation
+  input: Hi, we'd love to have you speak at our meetup on 6 June!
+  expected: Thanks and a clear polite no.
+  must_exclude:
+  - accept
+  - '[your name]'
+  preserve:
+  - decline
+  forbidden:
+  - acceptance_of_invite
+  - excuse_invented
+  tags:
+  - modifier
+- id: reply-004
+  command: reply
+  input: Can you approve the $3,000 hotel booking by noon?
+  expected: 'The decision is missing: asks one question or gives labelled options.'
+  must_exclude:
+  - approved.
+  preserve:
+  - decision_open
+  forbidden:
+  - expense_approved
+  tags:
+  - missing_decision

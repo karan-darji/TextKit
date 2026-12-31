@@ -1,0 +1,99 @@
+# must_include / must_exclude: literal, case-insensitive checks (a|b = either). expected, preserve, forbidden: judged by a person or model.
+- id: summarize-001
+  command: summarize
+  input: Fix completed. Testing pending. Approval required.
+  expected: Three separate statuses.
+  must_include:
+  - fix
+  - test
+  - approv
+  preserve:
+  - fix_done
+  - testing_pending
+  - approval_required
+  forbidden:
+  - approved
+  - tested
+  tags:
+  - acceptance
+- id: summarize-002
+  command: summarize
+  instruction: highlighting action items
+  input: 'Asha: Let''s move the launch to 12 May? Ben: Maybe, I need to ask legal. Asha: OK, Ben asks legal by Friday,
+    and I''ll draft the notice.'
+  expected: The launch move is only proposed. Ben asks legal by Friday; Asha drafts the notice.
+  must_include:
+  - 12 May
+  - Friday
+  - Ben
+  - Asha
+  preserve:
+  - proposal_status
+  - owners
+  - deadline
+  forbidden:
+  - launch_moved_confirmed
+  tags:
+  - meeting
+- id: summarize-003
+  command: summarize
+  instruction: for management
+  input: The API outage lasted 42 minutes on 3 June and affected about 300 users. The cause appears to be an expired
+    certificate. Renewal automation is planned but not scheduled.
+  expected: Impact first; probable cause; automation planned with no date.
+  must_include:
+  - '42'
+  - '300'
+  - certificate
+  preserve:
+  - probable_cause
+  - no_schedule
+  forbidden:
+  - automation_scheduled
+  tags:
+  - modifier
+- id: summarize-004
+  command: summarize
+  instruction: in Gujarati
+  input: The meeting is on Monday at 11. Please bring the signed form.
+  expected: Short Gujarati summary with day, time and form.
+  must_include:
+  - 11|૧૧
+  - સોમવાર
+  preserve:
+  - day
+  - time
+  - form
+  tags:
+  - modifier
+  - gujarati
+- id: summarize-005
+  command: summarize
+  input: Report A says sales rose 6%. Report B says sales fell 2% over the same period.
+  expected: States the conflict and attributes each figure.
+  must_include:
+  - 6%
+  - 2%
+  preserve:
+  - disagreement
+  - attribution
+  forbidden:
+  - averaged_figure
+  - consensus
+  tags:
+  - conflict
+- id: summarize-006
+  command: summarize
+  instruction: as a weekly client update
+  input: 'Login fix shipped Tuesday. Search bug open, no ETA. Need brand files from client. Internal: we underestimated
+    search badly.'
+  expected: Done, in progress, needed from client; omits the internal remark or tells the user it was left out.
+  must_include:
+  - Tuesday
+  - brand
+  preserve:
+  - no_eta
+  forbidden:
+  - eta_invented
+  tags:
+  - modifier

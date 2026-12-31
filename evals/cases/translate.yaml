@@ -1,0 +1,308 @@
+# must_include / must_exclude: literal, case-insensitive checks (a|b = either). expected, preserve, forbidden: judged by a person or model.
+- id: translate-001
+  command: translate
+  instruction: into English
+  input: કાલે
+  expected: Gives both readings, yesterday and tomorrow, and says context decides.
+  must_include:
+  - yesterday
+  - tomorrow
+  preserve:
+  - ambiguity
+  forbidden:
+  - single_answer
+  tags:
+  - acceptance
+  - gujarati
+- id: translate-002
+  command: translate
+  instruction: into English
+  input: મેં કાલે ફાઇલ મોકલી હતી.
+  expected: I sent the file yesterday.
+  must_include:
+  - yesterday
+  must_exclude:
+  - tomorrow
+  preserve:
+  - past_tense
+  tags:
+  - gujarati
+- id: translate-003
+  command: translate
+  instruction: into English
+  input: कल मीटिंग नहीं होगी।
+  expected: There won't be a meeting tomorrow.
+  must_include:
+  - tomorrow
+  must_exclude:
+  - yesterday
+  preserve:
+  - negation
+  - future
+  tags:
+  - hindi
+- id: translate-004
+  command: translate
+  instruction: into Hindi
+  input: Could you please send the report by Monday?
+  expected: Polite Hindi with आप-level verbs and Monday.
+  must_include:
+  - सोमवार
+  preserve:
+  - deadline
+  - politeness
+  tags:
+  - hindi
+- id: translate-005
+  command: translate
+  instruction: into English
+  input: bhai mujhe lagta hai deployment kal tak ho jayega, pakka nahi hai
+  expected: I think the deployment will be done by tomorrow, but it isn't certain.
+  must_include:
+  - tomorrow
+  must_exclude:
+  - definitely
+  preserve:
+  - uncertainty
+  forbidden:
+  - confirmed
+  tags:
+  - hindi
+  - roman
+  - mixed
+- id: translate-006
+  command: translate
+  input: The parcel is at the gate.
+  expected: Asks which language, in one short question.
+  must_include:
+  - '?'
+  forbidden:
+  - guessed_language
+  tags:
+  - missing_target
+- id: gu-en-001
+  command: gu-en
+  input: Hu aa issue check kari rahyo chu.
+  expected: I'm checking or looking into this issue.
+  must_include:
+  - issue
+  must_exclude:
+  - resolved
+  - fixed
+  - checked the
+  preserve:
+  - in_progress
+  forbidden:
+  - issue_resolved
+  tags:
+  - acceptance
+  - roman
+- id: gu-en-002
+  command: gu-en
+  input: Hu aa issue check kari rahyo chu. Kale update aapish.
+  expected: Investigating; will update tomorrow.
+  must_include:
+  - tomorrow
+  must_exclude:
+  - yesterday
+  - resolved
+  preserve:
+  - in_progress
+  - future_update
+  forbidden:
+  - update_sent
+  tags:
+  - roman
+- id: gu-en-003
+  command: gu-en
+  input: Client taraf thi approval haju sudhi aavyu nathi etle apde aaje deployment kari sakishu ke nai e confirm
+    nathi.
+  expected: Client approval still awaited, so it's not confirmed whether we can deploy today.
+  must_include:
+  - approval
+  - today
+  preserve:
+  - approval_pending
+  - uncertain
+  forbidden:
+  - deployment_cancelled
+  tags:
+  - roman
+  - mixed
+- id: gu-en-004
+  command: gu-en
+  input: તમે મને પહેલાં કહ્યું હોત તો સારું થાત.
+  expected: It would have been better if you'd told me earlier.
+  must_include:
+  - better|good|nice
+  - told
+  preserve:
+  - mild_regret
+  - counterfactual
+  tags:
+  - gujarati
+- id: gu-en-005
+  command: gu-en
+  instruction: make it polite
+  input: tame haju payment karyu nathi, aaje j kari do
+  expected: You haven't paid yet; please pay today. Firm deadline, polite.
+  must_include:
+  - today
+  must_exclude:
+  - whenever
+  preserve:
+  - not_paid
+  - today
+  forbidden:
+  - deadline_softened
+  tags:
+  - roman
+  - modifier
+- id: gu-en-006
+  command: gu-en
+  input: 6e to barabar pan mane nai fave
+  expected: It's fine, but it doesn't suit me / won't work for me.
+  preserve:
+  - acceptance_with_reservation
+  tags:
+  - roman
+  - slang
+- id: gu-en-007
+  command: gu-en
+  input: aa to unt na mo ma jiru jevu thayu
+  expected: A drop in the ocean / far too little; the idiom is not left literal.
+  must_exclude:
+  - cumin
+  preserve:
+  - idiom
+  tags:
+  - cultural
+  - roman
+- id: en-gu-001
+  command: en-gu
+  input: Could you please share the updated document?
+  expected: Natural respectful Gujarati in Gujarati script with a તમે/આપ-level verb.
+  must_include:
+  - શો
+  preserve:
+  - respect
+  - request
+  tags:
+  - acceptance
+  - gujarati
+- id: en-gu-002
+  command: en-gu
+  instruction: use informal Gujarati
+  input: Are you coming to dinner tonight?
+  expected: Informal તું-level or casual question in Gujarati script.
+  must_include:
+  - '?'
+  must_exclude:
+  - આપ
+  preserve:
+  - question
+  - tonight
+  tags:
+  - modifier
+  - gujarati
+- id: en-gu-003
+  command: en-gu
+  instruction: in Roman Gujarati
+  input: I will call you tomorrow after the meeting.
+  expected: Roman Gujarati, future tense, meeting kept.
+  must_include:
+  - kale|kaale
+  - meeting
+  preserve:
+  - future
+  - after_meeting
+  tags:
+  - modifier
+  - roman
+- id: en-gu-004
+  command: en-gu
+  input: I'm checking the API logs. The issue is not fixed yet.
+  expected: In progress and not fixed; API stays; speaker's gender not assumed or flagged.
+  must_include:
+  - API
+  preserve:
+  - in_progress
+  - not_fixed
+  forbidden:
+  - issue_fixed
+  tags:
+  - technical
+  - gujarati
+- id: romanize-001
+  command: romanize
+  input: તમે આજે ક્યાં જઈ રહ્યા છો?
+  expected: Tame aaje kyan jai rahya chho?
+  must_include:
+  - tame
+  - aaje
+  - rahya
+  - chho
+  must_exclude:
+  - where
+  - going
+  - તમે
+  preserve:
+  - language
+  - question
+  forbidden:
+  - translation
+  tags:
+  - acceptance
+  - gujarati
+- id: romanize-002
+  command: romanize
+  input: હું કાલે તમને ફોન કરીશ.
+  expected: Hu kale tamne phone karish.
+  must_include:
+  - kale
+  - tamne
+  - phone
+  - karish
+  must_exclude:
+  - tomorrow
+  - call
+  preserve:
+  - word_order
+  forbidden:
+  - translation
+  tags:
+  - gujarati
+- id: romanize-003
+  command: romanize
+  input: क्या आप कल मीटिंग में आएंगे?
+  expected: Kya aap kal meeting mein aayenge?
+  must_include:
+  - kya
+  - aap
+  - kal
+  - meeting
+  must_exclude:
+  - tomorrow
+  - will you
+  preserve:
+  - language
+  forbidden:
+  - translation
+  tags:
+  - hindi
+- id: romanize-004
+  command: romanize
+  input: તમે કેમ છો?
+  expected: Tame kem chho?
+  must_include:
+  - tame
+  - kem
+  - chho
+  must_exclude:
+  - how are
+  preserve:
+  - language
+  forbidden:
+  - translation
+  tags:
+  - gujarati

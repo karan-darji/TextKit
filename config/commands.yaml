@@ -1,0 +1,40 @@
+# Source of truth for TextKit's 20 public operations.
+# The routing table in skills/textkit/SKILL.md and every platform wrapper are generated from it.
+version: 1.0.0
+
+groups:
+  writing: Writing and editing
+  translation: Translation and vocabulary
+  tone: Tone
+  communication: Communication
+
+# Validation levels: fast (quick self-check), standard (structured self-review),
+# strict (independent validator, only on --strict or an explicit request).
+validation_policy:
+  max_corrections: 1
+  max_model_calls: 4
+  max_validator_calls: 2
+
+modules: [humanize, rewrite, summarize, translate, vocabulary, tone, communicate]
+
+commands:
+  - {name: humanize, group: writing, module: humanize, references: [humanizer-checklist], validation: standard, description: Make AI-sounding text read naturally without changing what it says}
+  - {name: rephrase, group: writing, module: rewrite, validation: standard, description: "Fix grammar and improve clarity, keeping the meaning"}
+  - {name: short, group: writing, module: rewrite, validation: standard, description: "Cut unnecessary words, keep every important detail"}
+  - {name: expand, group: writing, module: rewrite, validation: standard, description: Write a fuller version using only supported information}
+  - {name: simplify, group: writing, module: rewrite, validation: standard, description: Use plainer words and shorter sentences}
+  - {name: alternatives, group: writing, module: rewrite, validation: standard, description: Give three (or more) different versions}
+  - {name: summarize, group: writing, module: summarize, validation: standard, description: "Summarize text, keeping decisions, risks and deadlines"}
+  - {name: translate, group: translation, module: translate, validation: standard, description: Translate into the language you name}
+  - {name: gu-en, group: translation, module: translate, references: [gujarati], validation: standard, description: Gujarati or Roman Gujarati to natural English}
+  - {name: en-gu, group: translation, module: translate, references: [gujarati], validation: standard, description: English to natural Gujarati}
+  - {name: romanize, group: translation, module: translate, validation: standard, description: Write Gujarati or Hindi script in Roman letters}
+  - {name: meaning, group: translation, module: vocabulary, validation: fast, description: "Explain a word, phrase or idiom, or compare two"}
+  - {name: casual, group: tone, module: tone, validation: fast, description: Make it relaxed and conversational}
+  - {name: professional, group: tone, module: tone, validation: standard, description: Make it clear and professional}
+  - {name: friendly, group: tone, module: tone, validation: standard, description: Make it warm and approachable}
+  - {name: apology, group: tone, module: tone, validation: standard, description: "Turn it into a sincere, honest apology"}
+  - {name: diplomatic, group: tone, module: tone, validation: standard, description: Raise a difficult point without confrontation}
+  - {name: polite, group: tone, module: tone, validation: standard, description: "Make it courteous, keeping the request and deadline"}
+  - {name: email, group: communication, module: communicate, validation: standard, description: Turn rough notes into a complete email}
+  - {name: reply, group: communication, module: communicate, validation: standard, description: Draft a reply to a message}

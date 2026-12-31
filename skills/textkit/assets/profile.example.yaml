@@ -1,0 +1,27 @@
+# Optional. Copy, edit, and give it to TextKit when you want it used:
+# "Use my-profile.yaml and rephrase this." TextKit never looks for profiles on its own.
+# Delete lines you do not need. What you ask for in the moment always wins.
+profile:
+  languages:
+    primary: Gujarati
+    secondary: English
+  writing:
+    default_tone: professional
+    english_variant: american   # or british, indian
+    complexity: simple
+    preserve_personality: true
+  translation:
+    preserve_tone: true
+    preserve_emotion: true
+    preserve_technical_terms: true
+    support_roman_gujarati: true
+  vocabulary:
+    include_gujarati_meaning: true
+    examples: 3
+    include_pronunciation: true
+  output:
+    explain_changes: false
+    default_validation: standard   # or fast, strict
+  profession:
+    role: software_developer
+  # signature: "Your name"   # used by email and reply only

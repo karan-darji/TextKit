@@ -1,0 +1,24 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+evals/results/
+
+# Private profiles and samples
+profiles/
+*profile*.yaml
+*profile*.yml
+!skills/textkit/assets/profile.example.yaml
+.env*
+
+# Built packages
+dist/
+
+# Private working notes: keep on this computer only
+PROJECT_SPEC.md
+IMPLEMENTATION_STATUS.md
+*.private.*
+/private/
+.claude/settings.local.json
+*.pem
+*.key

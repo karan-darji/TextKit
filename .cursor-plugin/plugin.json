@@ -1,0 +1,12 @@
+{
+  "name": "textkit",
+  "version": "1.0.0",
+  "description": "Edit, translate and explain text in English, Gujarati and Hindi.",
+  "author": {
+    "name": "Karan Darji"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "agents": "./adapters/cursor/textkit-validator.md",
+  "commands": []
+}

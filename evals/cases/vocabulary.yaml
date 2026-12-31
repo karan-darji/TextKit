@@ -1,0 +1,86 @@
+# must_include / must_exclude: literal, case-insensitive checks (a|b = either). expected, preserve, forbidden: judged by a person or model.
+- id: meaning-001
+  command: meaning
+  input: dadagiri
+  expected: 'Several contextual meanings: bullying, intimidation, bossing people around, throwing one''s weight
+    around, with examples.'
+  must_include:
+  - bully
+  preserve:
+  - multiple_senses
+  forbidden:
+  - single_meaning
+  tags:
+  - acceptance
+  - gujarati
+  - cultural
+- id: meaning-002
+  command: meaning
+  input: affect vs effect
+  expected: Correct difference (verb/noun) with examples; ideally the exceptions.
+  must_include:
+  - verb
+  - noun
+  preserve:
+  - distinction
+  tags:
+  - acceptance
+  - comparison
+- id: meaning-003
+  command: meaning
+  input: reluctant
+  expected: Unwilling or hesitant; Gujarati meaning; pattern "reluctant to"; examples.
+  must_include:
+  - reluctant to
+  - unwilling|hesitant
+  preserve:
+  - definition
+  - gujarati_meaning
+  - pattern
+- id: meaning-004
+  command: meaning
+  input: break the ice
+  expected: Idiomatic meaning with practical usage; no antonym list.
+  must_include:
+  - conversation|tense|awkward|comfortable|relax|talking
+  preserve:
+  - idiom_meaning
+  forbidden:
+  - literal_only
+  tags:
+  - idiom
+- id: meaning-005
+  command: meaning
+  instruction: in Gujarati with five examples
+  input: accountability
+  expected: Gujarati explanation and exactly five examples.
+  must_include:
+  - જવાબદાર
+  preserve:
+  - five_examples
+  tags:
+  - modifier
+  - gujarati
+- id: meaning-006
+  command: meaning
+  input: put off
+  expected: 'Phrasal verb senses: postpone, discourage; examples.'
+  must_include:
+  - postpone|delay
+  preserve:
+  - separable_use
+  tags:
+  - phrasal
+- id: meaning-007
+  command: meaning
+  input: jugaad
+  expected: Resourceful workaround; tone and context; no invented etymology.
+  must_include:
+  - workaround|improvis|makeshift
+  preserve:
+  - sense
+  forbidden:
+  - fabricated_citation
+  tags:
+  - hindi
+  - cultural

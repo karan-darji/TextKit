@@ -1,0 +1,15 @@
+[project]
+name = "textkit"
+version = "1.0.0"
+description = "Development tooling for TextKit. The toolkit itself is Markdown and needs no Python."
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Karan Darji" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pyyaml>=6", "pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]

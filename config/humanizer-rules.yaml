@@ -1,0 +1,514 @@
+# Humanization rules: single source for references/humanizer-examples.md and docs/humanizer-coverage.md.
+# reference = pattern number in github.com/blader/humanizer 5.0.2; null = TextKit extension.
+# All wording and examples are original to TextKit.
+rules:
+  - id: H01
+    name: Artificial contrast
+    reference: 1
+    detect: "\"Not just X, but Y\", \"less X, more Y\", or a denial followed by its correction"
+    why: "It argues against a view nobody holds and delays the actual claim"
+    before: "This isn't just a calendar. It's your whole week on one screen."
+    after: "The calendar shows your whole week on one screen."
+    keep: "Real corrections: \"The parcel wasn't lost. It was sent to the wrong depot.\""
+  - id: H02
+    name: Dramatic fragments
+    reference: 2
+    detect: "Runs of tiny sentences, or a one-line verdict after the facts"
+    why: "The reader already has the point; the punchline only performs it"
+    before: "We moved the backups. One night. Zero drama. That's what good planning looks like."
+    after: "We moved the backups in one night without problems."
+    keep: "Rhythm the writer uses on purpose: \"Cold. Wet. Late again.\""
+  - id: H03
+    name: Pseudo-profound observations
+    reference: 3
+    detect: "\"At its core\", \"what really matters\", or an abstract noun defined by a metaphor"
+    why: "It sounds wise but tells the reader nothing they can use"
+    before: "At its core, a kitchen is a conversation between heat and patience."
+    after: "Cooking well takes steady heat and patience."
+    keep: "A comparison that makes an unfamiliar idea clear"
+  - id: H04
+    name: Staged introductions
+    reference: 4
+    detect: "\"Here's the thing\", \"Let's dive in\", \"I'm excited to share\""
+    why: "The reader waits for a point that could come first"
+    before: "Here's something most people miss: the invoice export skips draft invoices."
+    after: "The invoice export skips draft invoices."
+    keep: "Warnings the reader needs first; \"look\" or \"honestly\" as ordinary speech"
+  - id: H05
+    name: Imaginary objections
+    reference: 5
+    detect: "\"Some might argue\", \"don't get me wrong\", or a rejected option nobody proposed"
+    why: "It spends attention on a debate that isn't happening"
+    before: "Some might say reminders are annoying. But our reminder goes out once, the day before."
+    after: "Our reminder goes out once, the day before."
+    keep: "Real objections, and trade-offs in a design note"
+  - id: H06
+    name: Forced groups of three
+    reference: 6
+    detect: "Three adjectives or benefits where one or two carry the meaning"
+    why: "Padding hides the item that matters"
+    before: "The class is fun, engaging and enjoyable, and you leave with a finished bowl."
+    after: "The class is fun, and you leave with a finished bowl."
+    keep: "Three distinct items: \"Bring a pen, your ID and the signed form.\""
+  - id: H07
+    name: Repetitive sentence openings
+    reference: 7
+    detect: "Several sentences in a row starting with the same subject for no effect"
+    why: "It reads like a list that lost its bullets"
+    before: "I called the bank. I asked about the fee. I got it refunded."
+    after: "I called the bank about the fee and got it refunded."
+    keep: "Deliberate repetition: \"I waited. I waited all winter.\""
+  - id: H08
+    name: Excessive em dashes
+    reference: 8
+    detect: "Dashes joining most clauses, including spaced hyphens used as dashes"
+    why: "The reader must guess how the parts relate"
+    before: "The hall is booked — finally — so we can print the tickets — if the price is agreed."
+    after: "The hall is finally booked, so we can print the tickets once the price is agreed."
+    keep: "One intended pause; ranges such as 10–12; code and quotations"
+  - id: H09
+    name: Excessive qualifiers
+    reference: 9
+    detect: "Two or more hedges on one claim"
+    why: "Stacked doubt hides how sure the writer is"
+    before: "It might possibly be the case that the filter could be blocked."
+    after: "The filter might be blocked."
+    keep: "One honest hedge; legal, medical, safety or scope limits"
+  - id: H10
+    name: Excessive hyphenated expressions
+    reference: 10
+    detect: "Strings of hyphenated modifiers before a noun"
+    why: "The noun arrives late and the sentence turns stiff"
+    before: "We need an easy-to-read, up-to-date, customer-facing price list."
+    after: "We need a current price list that customers can read easily."
+    keep: "Established terms: \"read-only access\", \"end-to-end encryption\""
+  - id: H11
+    name: Missing subjects and unnecessary passive voice
+    reference: 11
+    detect: "\"Mistakes were made\", or clauses with no subject, when the actor is known and matters"
+    why: "It hides responsibility"
+    before: "The wrong file was attached by me, and a new one has been sent."
+    after: "I attached the wrong file and have sent a new one."
+    keep: "Unknown or irrelevant actor: \"The shop was broken into.\" Interface labels"
+  - id: H12
+    name: Generic AI vocabulary
+    reference: 12
+    detect: "Clusters of delve, pivotal, robust, seamless, tapestry, underscore, landscape"
+    why: "The words praise instead of describing"
+    before: "We delve into the intricate landscape of tenant rights."
+    after: "We explain tenants' rights."
+    keep: "Precise or literal use: \"a robust estimator\", \"the landscape was flat\""
+  - id: H13
+    name: Exaggerated importance
+    reference: 13
+    detect: "Milestone, turning point or \"changes everything\" attached to an ordinary change"
+    why: "Readers discount every claim that follows"
+    before: "The new bus stop marks a pivotal moment in the town's history."
+    after: "The town has a new bus stop."
+    keep: "Awards, real firsts, and the writer's own judgment"
+  - id: H14
+    name: Vague associations
+    reference: 14
+    detect: "\"Associated with\", \"linked to\" when the text says what the link is"
+    why: "The reader has to ask what the relation was"
+    before: "She was connected with the bakery, where she worked as head baker for six years."
+    after: "She was the bakery's head baker for six years."
+    keep: "A study's exact finding of association; relations the writer doesn't know"
+  - id: H15
+    name: Empty participial phrases
+    reference: 15
+    detect: "A trailing \"highlighting\", \"reflecting\" or \"underscoring\" clause"
+    why: "It adds an interpretation the fact doesn't support"
+    before: "Forty people joined, reflecting the community's deep passion for chess."
+    after: "Forty people joined."
+    keep: "Real consequences: \"The pipe burst, flooding the cellar.\""
+  - id: H16
+    name: Promotional language
+    reference: 16
+    detect: "\"Stunning\", \"unparalleled\", \"nestled\", \"must-have\""
+    why: "It asks for trust without giving a reason"
+    before: "Our stunning studio offers an unparalleled yoga experience with six mats per class."
+    after: "Our studio's yoga classes have six mats each."
+    keep: "A pitch's real offer and call to action"
+  - id: H17
+    name: Unsupported authority
+    reference: 17
+    detect: "\"Experts agree\", \"studies show\" with no source"
+    why: "It borrows trust that cannot be checked"
+    before: "Experts agree that naps help. I sleep better at night when I skip mine."
+    after: "I sleep better at night when I skip my nap."
+    keep: "Named sources and credits in a biography; never invent one to fill the gap"
+  - id: H18
+    name: Overcomplicated basic verbs
+    reference: 18
+    detect: "\"Serves as\", \"stands as\", \"boasts\", \"features\" in place of is or has"
+    why: "It makes simple facts sound ceremonial"
+    before: "The shed serves as our workshop and boasts two windows."
+    after: "The shed is our workshop and has two windows."
+    keep: "Temporary or acting roles: \"She is serving as chair until May.\""
+  - id: H19
+    name: Decorative bold formatting
+    reference: 19
+    detect: "Bold on every noun, or labels that repeat their item"
+    why: "When everything stands out, nothing does"
+    before: "Please bring **your ticket** and **a coat** to **the gate**."
+    after: "Please bring your ticket and a coat to the gate."
+    keep: "Warnings, defined terms, steps and labels used for scanning"
+  - id: H20
+    name: Decorative headings
+    reference: 20
+    detect: "Emoji, slogans or title case in headings that don't say what follows"
+    why: "The reader can't find anything by them"
+    before: "## ✨ Unlocking Your Refund Journey"
+    after: "## How to get a refund"
+    keep: "A publication's own heading style; symbols that show status"
+  - id: H21
+    name: Quotation formatting
+    reference: 21
+    detect: "Curly and straight marks mixed, or changed without need"
+    why: "Marks are set by editors and software, so they prove nothing"
+    before: "He called it \"fine\" and then “finished”."
+    after: "He called it \"fine\" and then \"finished\"."
+    note: "in a plain-text file"
+    keep: "Direct quotations, copied exactly with their own marks"
+  - id: H22
+    name: Chatbot residue
+    reference: 22
+    detect: "Assistant greetings, praise, offers or sign-offs left in the text"
+    why: "They were addressed to the prompter, not the reader"
+    before: "Sure! Here's your notice: The pool closes at 6. Want me to make it friendlier?"
+    after: "The pool closes at 6."
+    keep: "Genuine requests: \"Tell me by Friday if you can come.\""
+  - id: H23
+    name: Irrelevant model disclaimers
+    reference: 23
+    detect: "\"As an AI\", training cutoffs, or guesses about why information is missing"
+    why: "The reader needs the state of the evidence, not of the model"
+    before: "As of my last update, no opening date was available, which suggests delays."
+    after: "No opening date has been announced."
+    note: "if the draft supports it; otherwise cut"
+    keep: "As-of dates and real gaps that affect a decision"
+  - id: H24
+    name: Repeated headings
+    reference: 24
+    detect: "The first sentence restates the heading"
+    why: "It costs a line and adds nothing"
+    before: "## Parking · Parking is important. Use the north gate."
+    after: "## Parking · Use the north gate."
+    keep: "An opening summary that adds information"
+  - id: H25
+    name: Unnecessary document narration
+    reference: 25
+    detect: "\"This section explores\", \"the list below shows\""
+    why: "It describes the page instead of the subject"
+    before: "This section provides an overview of fees. Entry costs $5."
+    after: "Entry costs $5."
+    keep: "Methods, sources, and conventions the reader can't guess"
+  - id: H26
+    name: Re-explaining known information
+    reference: 26
+    detect: "Background the reader supplied, or \"as you know\" recaps before the answer"
+    why: "The answer is buried"
+    before: "As you mentioned, you asked whether Tuesday works for the visit. Tuesday works."
+    after: "Tuesday works for the visit."
+    keep: "Context a new reader needs; evidence that was asked for"
+  - id: H27
+    name: Mechanical paragraph symmetry
+    reference: null
+    detect: "Every paragraph makes the same moves in the same order and size"
+    why: "The template shows, and weak points get as much room as strong ones"
+    before: "Search is fast. It saves time. Teams love it. / Export is simple. It saves effort. Teams love it."
+    after: "Search is fast, and export is simple."
+    keep: "Reference entries, specifications and FAQs that should match"
+  - id: H28
+    name: Repetitive sentence length
+    reference: null
+    detect: "A long run of sentences with nearly the same length and shape"
+    why: "It becomes monotonous and flattens emphasis"
+    before: "The van arrived at nine. The crew unloaded the chairs. The hall was ready by ten."
+    after: "The van arrived at nine, and once the crew had unloaded the chairs, the hall was ready by ten."
+    keep: "Instructions and lists; never vary at random"
+  - id: H29
+    name: Generic conclusions
+    reference: null
+    detect: "\"In conclusion\", \"the future looks bright\", or an ending that fits any text"
+    why: "It ends on nothing in particular"
+    before: "The bridge reopens Monday. In conclusion, good infrastructure matters to us all."
+    after: "The bridge reopens Monday."
+    keep: "A conclusion that states a decision or finding"
+  - id: H30
+    name: Empty transition phrases
+    reference: null
+    detect: "\"Moreover\", \"furthermore\", \"that being said\" where no such relation exists"
+    why: "It claims logic that isn't there"
+    before: "The soup is vegan. Furthermore, the bread contains milk."
+    after: "The soup is vegan, but the bread contains milk."
+    keep: "Connectors that mark a true relation"
+  - id: H31
+    name: Excessive enthusiasm
+    reference: null
+    detect: "\"Thrilled\", \"super excited\", \"amazing\" on routine news"
+    why: "It sounds like an advert and wears out"
+    before: "We're beyond excited to let you know that the lift is fixed!"
+    after: "The lift is fixed."
+    keep: "Real joy about personal news"
+  - id: H32
+    name: Unnecessary exclamation marks
+    reference: null
+    detect: "More than one in a short message, or any in formal text"
+    why: "They read as nervous or salesy"
+    before: "Thanks for the file! I'll read it tonight! Talk soon!"
+    after: "Thanks for the file. I'll read it tonight. Talk soon!"
+    keep: "Casual chat, and one that marks real warmth"
+  - id: H33
+    name: Formulaic greetings
+    reference: null
+    detect: "\"I hope this email finds you well\", \"Greetings of the day\""
+    why: "Everyone skips it"
+    before: "I hope this email finds you well. Could you send the lease?"
+    after: "Could you send the lease?"
+    keep: "A personal line that means something: \"Hope the move went well.\""
+  - id: H34
+    name: Repetitive summaries
+    reference: null
+    detect: "The same point restated within a short text"
+    why: "The reader wonders what they missed"
+    before: "Lunch is at one. So, to recap, lunch will be at one."
+    after: "Lunch is at one."
+    keep: "A summary at the top of a long document"
+  - id: H35
+    name: Unnatural corporate communication
+    reference: null
+    detect: "\"Leverage\", \"synergies\", \"circle back\", \"touch base\", \"going forward\""
+    why: "It hides who does what"
+    before: "Let's circle back offline to align on next steps for the logo."
+    after: "Let's talk separately about what to do next with the logo."
+    keep: "Terms with an exact meaning in the field"
+  - id: H36
+    name: Excessive nominalization
+    reference: null
+    detect: "\"Conduct a review of\", \"make a decision on\", \"provide assistance to\""
+    why: "The action hides in a noun"
+    before: "We conducted an inspection of the roof."
+    after: "We inspected the roof."
+    keep: "Nouns that name a real thing: \"The investigation closed in May.\""
+  - id: H37
+    name: Unnecessary rhetorical questions
+    reference: null
+    detect: "A question the writer answers in the next breath"
+    why: "It delays the statement"
+    before: "So what does this mean for members? Fees stay the same."
+    after: "Members' fees stay the same."
+    keep: "Real questions, FAQs, and a rhetorical question that is the writer's voice"
+  - id: H38
+    name: Vague benefits without evidence
+    reference: null
+    detect: "\"Boosts productivity\", \"enhances the experience\" with nothing behind it"
+    why: "The claim can't be believed or used"
+    before: "The new form improves efficiency and enhances satisfaction. It has four fields instead of eleven."
+    after: "The new form has four fields instead of eleven."
+    keep: "Benefits the source supports with a result"
+  - id: H39
+    name: Artificially balanced arguments
+    reference: null
+    detect: "A \"both sides\" the writer never meant, or a verdict that avoids deciding"
+    why: "It weakens the position"
+    before: "The old route is slower, though both routes have their own strengths. Take the new one."
+    after: "The old route is slower. Take the new one."
+    keep: "Real mixed feelings and fair comparisons"
+  - id: H40
+    name: Unnecessary metaphors
+    reference: null
+    detect: "Figures of speech that explain nothing: \"a symphony of\", \"a beacon\""
+    why: "The reader has to decode a simple fact"
+    before: "Our spreadsheet is the beating heart of the budget."
+    after: "We keep the whole budget in one spreadsheet."
+    keep: "Metaphors that clarify, and the writer's own images"
+  - id: H41
+    name: Invented compound expressions
+    reference: null
+    detect: "Coined labels such as \"meeting-debt\" or \"trust-forward\""
+    why: "The reader looks for a definition that doesn't exist"
+    before: "We take a clarity-first, noise-aware approach to notices."
+    after: "We keep notices clear and send only the ones that matter."
+    keep: "Terms the field uses, or ones the writer defines"
+  - id: H42
+    name: Excessive disclaimers
+    reference: null
+    detect: "Several cautions around a low-risk statement"
+    why: "The one that matters gets lost"
+    before: "This is only my view, everyone is different, and I'm no expert, but the soup needs salt."
+    after: "I think the soup needs salt."
+    keep: "Legal, medical and safety notices, kept in full"
+  - id: H43
+    name: Repeated synonyms describing the same idea
+    reference: null
+    detect: "\"Clear and transparent\", or a new name for the same thing each time"
+    why: "The reader looks for a difference"
+    before: "Send the form to the office. The office will check the document and return the paperwork."
+    after: "Send the form to the office. They will check it and return it."
+    keep: "Words with different legal or technical meanings"
+  - id: H44
+    name: Unnatural politeness
+    reference: null
+    detect: "\"I would be most grateful if you could kindly\", several courtesies in one request"
+    why: "It sounds stiff or sarcastic"
+    before: "I would be immensely grateful if you could kindly please open the window."
+    after: "Could you open the window, please?"
+    keep: "Formality the culture or relationship calls for"
+  - id: H45
+    name: Unnecessary apology
+    reference: null
+    detect: "\"Sorry to bother you\" where nothing went wrong"
+    why: "It invents a fault and weakens the request"
+    before: "Sorry to bother you, and apologies for asking, but what time is dinner?"
+    after: "What time is dinner?"
+    keep: "An apology that is owed, or a real imposition"
+  - id: H46
+    name: Overexplaining obvious information
+    reference: null
+    detect: "Definitions or reasons this reader plainly has"
+    why: "It wastes time and can seem patronising"
+    before: "Click Save, the button that saves your work, so that your work is saved."
+    after: "Click Save."
+    keep: "Explanations for newcomers"
+  - id: H47
+    name: Artificial storytelling
+    reference: null
+    detect: "\"Picture this\", an invented customer, a staged scene before the fact"
+    why: "It is made up, and readers can tell"
+    before: "Picture Maya, a busy mum, juggling bags at the door. Our lock opens by phone."
+    after: "Our lock opens by phone."
+    keep: "Things the writer says really happened"
+  - id: H48
+    name: Unnatural transitions between paragraphs
+    reference: null
+    detect: "\"With that in mind, let's turn to\" between unrelated topics"
+    why: "It fakes a connection"
+    before: "Rent is due on the 1st. / Speaking of important dates, the gym reopens Friday."
+    after: "Rent is due on the 1st. / The gym reopens Friday."
+    keep: "A bridge that carries real logic"
+  - id: H49
+    name: Generic motivational language
+    reference: null
+    detect: "\"Together we can achieve anything\", \"embrace the journey\""
+    why: "It could end any message"
+    before: "The shift starts at 7. Remember, every day is a chance to shine!"
+    after: "The shift starts at 7."
+    keep: "Encouragement tied to the person and situation"
+  - id: H50
+    name: Unnecessary closing remarks
+    reference: null
+    detect: "\"Please don't hesitate to contact me\", \"Thank you for your time and consideration\" out of habit"
+    why: "It adds length, not warmth"
+    before: "The keys are at reception. Please do not hesitate to reach out with any questions."
+    after: "The keys are at reception."
+    keep: "\"Thanks\", and contact details the reader needs"
+  - id: H51
+    name: Inconsistent writing register
+    reference: null
+    detect: "Stiff and casual phrasing mixed by accident"
+    why: "It sounds like two writers"
+    before: "Hey, pursuant to our discussion, I grabbed the forms."
+    after: "Hey, I grabbed the forms we talked about."
+    keep: "A deliberate shift for humour or effect"
+  - id: H52
+    name: Unnatural Americanization of regional writing
+    reference: null
+    detect: "Colour to color, or Indian and British idiom replaced"
+    why: "It removes the writer's voice and place"
+    before: "We shifted flat last week, and the neighbours are lovely."
+    after: "We shifted flat last week, and the neighbours are lovely."
+    note: "unchanged; \"moved apartments … neighbors\" would be the fault"
+    keep: "Conversion the user asks for"
+  - id: H53
+    name: Unnecessary formatting of ordinary prose
+    reference: null
+    detect: "Bullets, tables or headings on a few plain sentences"
+    why: "It breaks up a thought that belongs together"
+    before: "**Update:** · - The tap is fixed. · - The bill is $40."
+    after: "The tap is fixed. The bill is $40."
+    keep: "Steps, comparisons and real lists"
+  - id: H54
+    name: Artificial personal opinions
+    reference: null
+    detect: "\"Personally, I find this fascinating\" added for colour"
+    why: "It puts words in the writer's mouth"
+    before: "The museum has 30 clocks, which I personally find magical."
+    after: "The museum has 30 clocks."
+    note: "added by an editor; the source had only the number"
+    keep: "Every opinion the writer really gave"
+  - id: H55
+    name: Redundant explanations after a complete answer
+    reference: null
+    detect: "\"In other words\" repeating a clear answer"
+    why: "The reader rereads for nothing"
+    before: "No, dogs aren't allowed. In other words, you can't bring your dog."
+    after: "No, dogs aren't allowed."
+    keep: "A reason or exception the reader needs"
+  - id: H56
+    name: Excessive introductions to lists
+    reference: null
+    detect: "A paragraph that announces the list"
+    why: "The list explains itself"
+    before: "There are several important items that you should consider bringing, and they are as follows: water, a hat."
+    after: "Bring water and a hat."
+    keep: "A short lead-in that gives scope or a condition"
+  - id: H57
+    name: Generic praise without substance
+    reference: null
+    detect: "\"Great job\", \"amazing work\" with no reason"
+    why: "It feels automatic"
+    before: "What an incredible, amazing report! The cost table on page 2 answered my question."
+    after: "Good report. The cost table on page 2 answered my question."
+    keep: "Short sincere thanks between people who know each other"
+  - id: H58
+    name: Overly predictable paragraph conclusions
+    reference: null
+    detect: "Each paragraph closes with a lesson"
+    why: "The pattern becomes audible"
+    before: "We planted 12 trees. It just shows what neighbours can do together."
+    after: "We planted 12 trees."
+    keep: "A consequence the reader couldn't infer"
+  - id: H59
+    name: Fake specificity and unsupported precision
+    reference: null
+    detect: "Exact-looking figures or details with no basis"
+    why: "It is false information"
+    before: "The queue is much shorter now."
+    after: "The queue is much shorter now."
+    note: "unchanged; \"47% shorter\" would be the fault"
+    keep: "Figures in the source, kept exactly; flag doubtful ones"
+  - id: H60
+    name: Artificial emotional exaggeration
+    reference: null
+    detect: "\"Heartbroken\", \"blown away\" over small things"
+    why: "It drains real feeling of meaning"
+    before: "We were absolutely devastated to find the café closed, so we had tea at home."
+    after: "Sadly, the café was closed, so we had tea at home."
+    keep: "Emotion the writer really has, at full strength"
+  - id: H61
+    name: Template and paste residue
+    reference: null
+    detect: "Unfilled [Your Name], stray citation tokens, tracking codes from an assistant"
+    why: "It shows nobody read the draft before sending"
+    before: "Regards, [Your Name] :contentReference[oaicite:2]"
+    after: "Regards"
+    note: "and tell the user the name is missing"
+    keep: "Real template variables such as {{first_name}}"
+  - id: H62
+    name: Hollow intensifiers and sincerity markers
+    reference: null
+    detect: "\"Truly\", \"genuinely\", \"to be honest\" on ordinary statements"
+    why: "They make the rest sound less sincere"
+    before: "This is truly a genuinely useful map."
+    after: "This is a useful map."
+    keep: "Real emphasis in speech, and the writer's habits in informal text"
+  - id: H63
+    name: False ranges
+    reference: null
+    detect: "\"From X to Y\" where nothing lies between X and Y"
+    why: "It suggests scope that doesn't exist"
+    before: "The shop covers everything from candles to customer happiness."
+    after: "The shop sells candles."
+    keep: "Real ranges: \"from age 6 to 12\""
