@@ -1,0 +1,33 @@
+name: Bad result
+description: A command gave wrong, unnatural or incomplete text
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please replace private messages, names and numbers with invented ones.
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: /humanize
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App and model
+      placeholder: Claude web, Sonnet
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: What you wrote
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What you got, and what you expected
+    validations:
+      required: true

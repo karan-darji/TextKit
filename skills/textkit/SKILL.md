@@ -3,7 +3,7 @@ name: textkit
 description: Edit, translate and explain text. Use to humanize, rephrase, shorten, expand, simplify or summarize; translate English, Gujarati, Roman Gujarati or Hindi; romanize; explain a word or idiom; change tone; or write an email or reply. Also use when a message starts with a TextKit command such as /humanize or /textkit:short.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # TextKit

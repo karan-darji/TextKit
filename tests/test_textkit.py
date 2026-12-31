@@ -27,7 +27,7 @@ def dist(tmp_path_factory):
 def entries(path):
     with zipfile.ZipFile(path) as z:
         assert z.testzip() is None
-        return {n: z.read(n).decode() for n in z.namelist()}
+        return {n: z.read(n).decode() for n in z.namelist() if not n.endswith(".png")}
 
 
 # --- registry and core ---
@@ -56,6 +56,22 @@ def test_generated_files_are_current():
 def test_skill_frontmatter_uses_only_portable_fields():
     meta, _ = common.split_frontmatter((common.SKILL / "SKILL.md").read_text())
     assert set(meta) <= {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+
+
+def test_versions_match():
+    project = tomllib.loads((common.ROOT / "pyproject.toml").read_text())["project"]
+    assert project["version"] == CFG["version"]
+    assert f"## {CFG['version']}" in (common.ROOT / "CHANGELOG.md").read_text()
+
+
+def test_logo_is_packaged(dist):
+    claude = entries(dist / "textkit-claude-plugin.zip")
+    icon = json.loads(claude[".claude-plugin/plugin.json"])["icon"].removeprefix("./")
+    assert claude[icon].startswith("<svg") and (common.ROOT / icon).is_file()
+    with zipfile.ZipFile(dist / "textkit-codex.zip") as z:
+        interface = json.loads(z.read("plugins/textkit/plugin.json"))["extensions"]["com.openai"]["interface"]
+        assert z.read("plugins/textkit/" + interface["logo"].removeprefix("./")).startswith(b"\x89PNG")
+    assert (common.ROOT / interface["logo"]).is_file()
 
 
 # --- selective loading and budget ---

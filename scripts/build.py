@@ -19,6 +19,8 @@ from common import (DIST, ROOT, SKILL, TABLE_HEAD, cases, config, estimate_token
 VALIDATOR = "Independently compares a TextKit candidate text with its source. Use only for TextKit strict validation."
 SUMMARY = "Edit, translate and explain text in English, Gujarati and Hindi."
 AUTHOR = "Karan Darji"
+REPO = "https://github.com/karan-darji/TextKit"
+LOGO = ROOT / "assets"
 CHATGPT_LIMIT = 8000  # characters accepted by the Custom GPT instructions field
 
 
@@ -142,8 +144,13 @@ def package_claude(cfg):
     root = "${CLAUDE_PLUGIN_ROOT}/skills/textkit/"
     meta = {"name": "textkit", "version": cfg["version"], "description": SUMMARY,
             "author": {"name": AUTHOR}, "license": "MIT",
-            "keywords": ["writing", "translation", "gujarati", "humanize", "email"]}
+            "homepage": REPO, "repository": REPO,
+            "keywords": ["writing", "translation", "gujarati", "hindi", "humanize", "email"],
+            # Read by Anthropic's directory; Claude Code ignores them.
+            "icon": "./assets/logo.svg", "documentationUrl": f"{REPO}#readme",
+            "supportUrl": f"{REPO}/issues", "privacyPolicyUrl": f"{REPO}#privacy"}
     files = core("skills/textkit/")
+    files["assets/logo.svg"] = (LOGO / "logo.svg").read_text(encoding="utf-8")
     files[".claude-plugin/plugin.json"] = as_json(meta)
     files[".claude-plugin/marketplace.json"] = as_json({
         "name": "textkit", "owner": {"name": AUTHOR}, "description": SUMMARY,
@@ -172,13 +179,15 @@ def package_claude_standalone(cfg):
 
 def package_codex(cfg):
     interface = {"displayName": "TextKit", "shortDescription": SUMMARY, "developerName": AUTHOR,
-                 "category": "Productivity", "defaultPrompt": ["Use $textkit to rephrase this message."]}
+                 "category": "Productivity", "websiteURL": REPO, "privacyPolicyURL": f"{REPO}#privacy",
+                 "logo": "./assets/logo.png", "composerIcon": "./assets/logo.png", "defaultPrompt": ["Use $textkit to rephrase this message."]}
     manifest = {"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", "name": "textkit",
                 "version": cfg["version"], "description": SUMMARY, "author": {"name": AUTHOR},
                 "license": "MIT", "extensions": {"com.openai": {"interface": interface}}}
     ui = (f'interface:\n  display_name: "TextKit"\n  short_description: "{SUMMARY}"\n'
           '  default_prompt: "Use $textkit to rephrase this message."\n')
     files = core("plugins/textkit/skills/textkit/", {"agents/openai.yaml": ui})
+    files["plugins/textkit/assets/logo.png"] = (LOGO / "logo.png").read_bytes()
     files["plugins/textkit/plugin.json"] = as_json(manifest)
     files[".agents/plugins/marketplace.json"] = as_json({
         "name": "textkit", "plugins": [{"name": "textkit", "source": {"source": "local", "path": "./plugins/textkit"},

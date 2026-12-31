@@ -1,6 +1,6 @@
 # Source of truth for TextKit's 20 public operations.
 # The routing table in skills/textkit/SKILL.md and every platform wrapper are generated from it.
-version: 1.0.0
+version: 1.0.1
 
 groups:
   writing: Writing and editing

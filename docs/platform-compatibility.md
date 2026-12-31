@@ -12,7 +12,7 @@ Checked on 31 December 2026 against official documentation. Behaviour differs be
 |---|---|---|---|---|---|---|
 | Claude Code (plugin) | `/textkit:rephrase`; registration tested | Yes | Installation tested | Yes, by the model; not observed in this app | Included; registration tested | Yes |
 | Claude Code (standalone) | `/rephrase` and `/textkit rephrase`; untested | Yes | Untested | As above | Included; untested | Yes |
-| Claude Desktop, Cowork, claude.ai | Chat: `/rephrase`; Cowork: `/textkit:rephrase`. Seen in the web chat menu; instructions loading there is not confirmed | Yes | Untested | Depends on the app; untested | Unverified | Yes |
+| Claude Desktop, Cowork, claude.ai | Chat: `/rephrase`; Cowork: `/textkit:rephrase`. `/humanize` reported working in web chat; the rest untested | Yes | Untested | Depends on the app; untested | Unverified | Yes |
 | ChatGPT skill | No; pick the skill with `@` | Yes | Untested | Documented; untested | Unverified for skills | Yes |
 | ChatGPT custom GPT or project | No | Yes | No | No; the instructions are always loaded | No | Yes |
 | Codex | No; `$textkit rephrase` | Yes | Untested | Documented; untested | Documented for skills that request it; untested | Yes |
@@ -30,6 +30,8 @@ Checked on 31 December 2026 against official documentation. Behaviour differs be
 - **Claude Code 2.1.358, the repository itself.** The same installation worked from a copy of the repository, with the 20 commands, the skill and the validator listed. Validation passes with one harmless warning: `CLAUDE.md`, which is for developers, is not loaded by the plugin.
 - **OpenCode 2.5.1.** `opencode debug agents` listed `textkit-validator` with its restrictions, and its local server listed the `textkit` skill. No model was run.
 - **The skill itself.** Claude Sonnet agents followed the built skill folder in a Claude Code session. See [evaluation.md](evaluation.md).
+
+- **Claude web chat.** The author installed the plugin from GitHub and confirmed that `/humanize` works. See [below](#claude-desktop-cowork-and-claudeai).
 
 Nothing else was run. That includes ChatGPT, Codex, Gemini CLI, the Gemini app, Cursor, Claude Desktop and Cowork.
 
@@ -74,7 +76,7 @@ Claude sees the 20 command descriptions as well as the skill's. Each one says to
 2. Open [Plugins](https://claude.ai/customize/plugins), choose **Add > Add marketplace** and enter `karan-darji/TextKit`, then add TextKit. Or choose **Add > Upload plugin** and pick `textkit-claude-plugin.zip`.
 3. Type `/` in a new chat and pick a command such as `humanize`, or ask in plain words: "Use TextKit to translate this into Gujarati."
 
-Chat loads a plugin command as a skill, so Claude has to be able to open it. That is why the commands do not use `disable-model-invocation`: with it, a typed `/humanize` was reported in web chat as not installed.
+Chat loads a plugin command as a skill, so Claude has to be able to open it. That is why the commands do not use `disable-model-invocation`: with it, a typed `/humanize` was reported in web chat as not installed. After it was removed, the author confirmed that `/humanize` works there. The other 19 commands and the desktop app were not checked separately.
 
 Sources: [Plugins](https://claude.com/docs/plugins/overview), [platform support](https://claude.com/docs/plugins/platform-support).
 

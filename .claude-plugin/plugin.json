@@ -1,17 +1,24 @@
 {
   "name": "textkit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Edit, translate and explain text in English, Gujarati and Hindi.",
   "author": {
     "name": "Karan Darji"
   },
   "license": "MIT",
+  "homepage": "https://github.com/karan-darji/TextKit",
+  "repository": "https://github.com/karan-darji/TextKit",
   "keywords": [
     "writing",
     "translation",
     "gujarati",
+    "hindi",
     "humanize",
     "email"
   ],
+  "icon": "./assets/logo.svg",
+  "documentationUrl": "https://github.com/karan-darji/TextKit#readme",
+  "supportUrl": "https://github.com/karan-darji/TextKit/issues",
+  "privacyPolicyUrl": "https://github.com/karan-darji/TextKit#privacy",
   "agents": "./adapters/claude/textkit-validator.md"
 }

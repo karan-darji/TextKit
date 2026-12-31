@@ -1,6 +1,6 @@
 {
   "name": "textkit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Edit, translate and explain text in English, Gujarati and Hindi.",
   "author": {
     "name": "Karan Darji"
@@ -12,6 +12,10 @@
     "shortDescription": "Edit, translate and explain text in English, Gujarati and Hindi.",
     "developerName": "Karan Darji",
     "category": "Productivity",
+    "websiteURL": "https://github.com/karan-darji/TextKit",
+    "privacyPolicyURL": "https://github.com/karan-darji/TextKit#privacy",
+    "logo": "./assets/logo.png",
+    "composerIcon": "./assets/logo.png",
     "defaultPrompt": [
       "Use $textkit to rephrase this message."
     ]

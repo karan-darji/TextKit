@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">TextKit: two speech bubbles holding the letters A and ક</title>
+  <rect width="512" height="512" rx="112" fill="#0b3c49"/>
+  <path fill="#fff8ec" d="M112 72h176a48 48 0 0 1 48 48v136a48 48 0 0 1-48 48H168l-56 52v-52a48 48 0 0 1-48-48V120a48 48 0 0 1 48-48z"/>
+  <path transform="translate(12 6)" fill="#ffa62b" stroke="#0b3c49" stroke-width="20" stroke-linejoin="round" d="M248 194h152a52 52 0 0 1 52 52v132a52 52 0 0 1-52 52v52l-58-52h-94a52 52 0 0 1-52-52V246a52 52 0 0 1 52-52z"/>
+  <g fill="none" stroke="#0b3c49" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="24" d="M93 226l38-116 38 116M107 188h48"/>
+    <path transform="translate(12 6)" stroke-width="25" stroke-linecap="butt" d="M368 254C348 236 281 234 281 274C281 314 371 302 371 350C371 398 296 396 274 374M262 330L388 294"/>
+  </g>
+</svg>

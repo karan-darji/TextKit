@@ -1,62 +1,32 @@
-# TextKit
+<p align="center"><img src="assets/logo.png" alt="TextKit logo: two speech bubbles with the letters A and ક" width="128"></p>
 
-**Write naturally. Translate accurately. Communicate confidently.**
+# TextKit: AI writing skill for English, Gujarati and Hindi
 
-TextKit adds 20 writing commands to the AI assistant you already use. It polishes text, changes tone, drafts emails and replies, summarizes, and translates between English, Gujarati (including Roman Gujarati) and Hindi.
+TextKit adds 20 writing commands to the AI assistant you already use. Polish text, change its tone, draft emails and replies, summarize, humanize, and translate between English, Gujarati (including Roman Gujarati) and Hindi.
 
-It is a set of Markdown instructions. There is no server, API key, account or extra service: your assistant's own model does the writing.
+| You write | You get |
+|---|---|
+| `/gu-en` Hu aa issue check kari rahyo chu ane thodi vaar ma tamne update aapish. | I'm looking into the issue and will update you shortly. |
+| `/rephrase` I have checked this issue and seems like this is happening because of database connection. | I've looked into this issue, and it seems to be caused by the database connection. |
+| `/polite` Send me the updated document today. | Could you please send me the updated document today? |
 
-```text
-/rephrase make it professional
-I have checked this issue and seems like this is happening because of database connection.
-```
-
-> I've looked into this issue, and it seems to be caused by the database connection.
+It is free, and there is no server, API key or extra account: your assistant's own model does the writing.
 
 ## Install
 
-### From the repository
-
-The repository is itself a plugin, so these apps need no build step. To install from a local copy, use its path instead of the GitHub address.
-
-| App | Commands |
+| App | How |
 |---|---|
-| Claude Code | `claude plugin marketplace add karan-darji/TextKit`, then `claude plugin install textkit@textkit` |
-| Codex | `codex plugin marketplace add karan-darji/TextKit`, then install TextKit from the plugin list |
-| Gemini CLI | `gemini extensions install https://github.com/karan-darji/TextKit` |
+| **Claude** (web, desktop, Cowork) | Open [Plugins](https://claude.ai/customize/plugins), choose **Add > Add marketplace**, enter `karan-darji/TextKit`, then add TextKit |
+| **Claude Code** | `claude plugin marketplace add karan-darji/TextKit`, then `claude plugin install textkit@textkit` |
+| **ChatGPT** | Download [the instructions](https://github.com/karan-darji/TextKit/releases/latest/download/textkit-chatgpt-instructions.md) and paste them into a project or custom GPT |
+| **Codex** | `codex plugin marketplace add karan-darji/TextKit`, then install TextKit from the plugin list |
+| **Gemini CLI** | `gemini extensions install https://github.com/karan-darji/TextKit` |
+| **Gemini app** | Download [the skill](https://github.com/karan-darji/TextKit/releases/latest/download/textkit-skill.zip), then **Customize > Skills > Create > Upload** |
+| **Anything else** | Paste or attach the [universal prompt](https://github.com/karan-darji/TextKit/releases/latest/download/textkit-universal.md) |
 
-### From a package
+Then start a new chat and try `/humanize` or `/rephrase` with your text.
 
-For other apps, or a copy without the development files, build the packages (Python 3.12 or later):
-
-```bash
-python -m pip install pyyaml
-```
-```bash
-python scripts/build.py
-```
-
-| App | Package in `dist/` | Then |
-|---|---|---|
-| Claude Code | `textkit-claude-plugin.zip` | Unzip it to a folder, then run the two commands below |
-| Claude Desktop, Cowork, claude.ai | `textkit-skill.zip` | **Plugins > Add > Upload plugin** (or **Customize > Skills > + > Create skill > Upload a skill**) |
-| ChatGPT | `textkit-skill.zip` | **Plugins > Skills > Add > Upload from your computer**, on eligible workspaces. Otherwise paste `textkit-chatgpt-instructions.md` into a custom GPT or project |
-| Codex | `textkit-codex.zip` | Unzip, then `codex plugin marketplace add ./that-folder` |
-| Gemini CLI | `textkit-gemini.zip` | Unzip, then `gemini extensions link ./that-folder` |
-| Gemini app | `textkit-skill.zip` | **Customize > Skills > Create > Upload** |
-| OpenCode, Cursor | `textkit-opencode.zip`, `textkit-cursor.zip` | Unzip into your project |
-| Anything else | `textkit-universal.md` | Paste it, or attach it as a file |
-
-For Claude Code, with the plugin unzipped to `~/textkit`:
-
-```bash
-claude plugin marketplace add ~/textkit
-```
-```bash
-claude plugin install textkit@textkit
-```
-
-Not every package has been tested in its app. [Platform compatibility](docs/platform-compatibility.md) says exactly what was and wasn't, with full steps.
+Packages for Cursor, OpenCode and others are on the [releases page](https://github.com/karan-darji/TextKit/releases). Not every app has been tested: [platform compatibility](docs/platform-compatibility.md) says exactly what was and wasn't, with full steps.
 
 ## The 20 commands
 
@@ -102,7 +72,6 @@ The only flag is `--strict`, described below.
 
 | You write | You get |
 |---|---|
-| `/gu-en` Hu aa issue check kari rahyo chu ane thodi vaar ma tamne update aapish. | I'm looking into the issue and will update you shortly. |
 | `/en-gu` Could you please share the updated document? | તમે અપડેટ કરેલું ડોક્યુમેન્ટ મોકલી આપશો? |
 | `/romanize` તમે કેમ છો? | Tame kem chho? |
 
@@ -168,7 +137,7 @@ These tests check structure: commands, references, manifests, packages and token
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+Found a bad result or have an idea? [Open an issue](https://github.com/karan-darji/TextKit/issues), using invented text rather than private messages. To change TextKit or build the packages yourself, see [CONTRIBUTING.md](CONTRIBUTING.md). Changes are listed in the [changelog](CHANGELOG.md).
 
 ## License and credits
 
