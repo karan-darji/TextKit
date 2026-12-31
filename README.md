@@ -22,6 +22,7 @@ It is free, and there is no server, API key or extra account: your assistant's o
 | **Codex** | `codex plugin marketplace add karan-darji/TextKit`, then install TextKit from the plugin list |
 | **Gemini CLI** | `gemini extensions install https://github.com/karan-darji/TextKit` |
 | **Gemini app** | Download [the skill](https://github.com/karan-darji/TextKit/releases/latest/download/textkit-skill.zip), then **Customize > Skills > Create > Upload** |
+| **Cursor, Codex, Claude Code and other coding agents** | `npx skills add karan-darji/TextKit` ([skills.sh](https://skills.sh/karan-darji/textkit)). Installs the main `textkit` skill, without the separate slash commands |
 | **Anything else** | Paste or attach the [universal prompt](https://github.com/karan-darji/TextKit/releases/latest/download/textkit-universal.md) |
 
 Then start a new chat and try `/humanize` or `/rephrase` with your text.
